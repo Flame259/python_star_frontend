@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff2d8" />
+  <title>Python 星球 · Code Adventure</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Python 星球首页">
+        <span class="brand-mark">🐍</span>
+        <span><b>Python 星球</b><small>CODE ADVENTURE</small></span>
+      </a>
+      <div class="top-stats">
+        <span class="stat-pill">⭐ <b id="xpValue">120</b> XP</span>
+        <span class="stat-pill">🔥 <b>3</b> 天</span>
+        <button class="avatar" title="个人中心">🧑‍🚀</button>
+      </div>
+    </header>
+
+    <section class="welcome-banner">
+      <div class="welcome-copy">
+        <span class="eyebrow">你的编程冒险，从这里开始</span>
+        <h1>欢迎来到<br /><em>Python 星球！</em></h1>
+        <p>完成任务、收集经验值，一步步成为 Python 编程大师。</p>
+        <button class="primary-btn" data-go="courses">继续学习 <span>→</span></button>
+      </div>
+      <div class="mascot" aria-hidden="true">
+        <div class="planet-ring"></div>
+        <div class="planet">🪐</div>
+        <div class="snake">🐍</div>
+        <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+      </div>
+    </section>
+
+    <nav class="nav-tabs" aria-label="主导航">
+      <button class="nav-tab active" data-tab="home">🏠 <span>学习首页</span></button>
+      <button class="nav-tab" data-tab="courses">📚 <span>课程中心</span></button>
+      <button class="nav-tab" data-tab="lab">💻 <span>代码实验室</span></button>
+      <button class="nav-tab" data-tab="quiz">🏆 <span>闯关练习</span></button>
+      <button class="nav-tab" data-tab="plan">📅 <span>学习计划</span></button>
+      <button class="nav-tab" data-tab="ai">🤖 <span>AI 助手</span></button>
+    </nav>
+
+    <main id="mainContent">
+      <section class="page active" id="page-home">
+        <div class="section-heading"><div><span class="eyebrow">YOUR JOURNEY</span><h2>我的冒险旅程</h2></div><span class="tag tag-green">第一章进行中</span></div>
+        <div class="progress-card card">
+          <div class="progress-top"><div><b>整体学习进度</b><p class="muted">坚持每天学习一点点！</p></div><strong id="progressPercent">0%</strong></div>
+          <div class="progress-track"><span id="progressBar"></span></div>
+          <small class="muted"><span id="completedCount">0</span> / 35 节课程已完成</small>
+        </div>
+        <div class="section-heading compact"><div><span class="eyebrow">EXPLORE WORLDS</span><h2>探索四大编程世界</h2></div></div>
+        <div class="world-grid" id="worldGrid"></div>
+        <div class="tip-card"><span class="tip-icon">💡</span><div><b>今日学习推荐</b><p>学习「变量与数据类型」，掌握 Python 中保存和使用数据的方法。</p></div><button class="text-btn" data-go="courses">开始学习 →</button></div>
+      </section>
+
+      <section class="page" id="page-courses">
+        <div class="section-heading"><div><span class="eyebrow">LEARNING MAP</span><h2>Python 课程中心</h2><p class="muted">从基础语法出发，逐步解锁更多编程技能。</p></div></div>
+        <div class="world-filters" id="worldFilters"></div>
+        <div class="lesson-layout">
+          <div class="lesson-list" id="lessonList"></div>
+          <article class="lesson-detail card" id="lessonDetail"></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-lab">
+        <div class="section-heading"><div><span class="eyebrow">CODE PLAYGROUND</span><h2>Python 在线实验室</h2><p class="muted">写下代码，试着让你的想法运行起来。</p></div><span class="tag tag-blue">交互演示</span></div>
+        <div class="editor-card">
+          <div class="editor-toolbar"><span>🔵 &nbsp; main.py</span><span class="editor-language">Python</span></div>
+          <textarea id="codeEditor" spellcheck="false" aria-label="Python 代码编辑器">name = "小明"
+age = 18
+
+print("你好，" + name)
+print("你的年龄是：", age)</textarea>
+          <div class="editor-footer"><span>提示：尝试修改变量和 print() 中的内容。</span><button class="run-btn" id="runCode">▶ 运行示例</button></div>
+        </div>
+        <div class="terminal-card"><div class="terminal-title"><span>●</span><span>●</span><span>●</span><b>运行结果</b></div><pre id="terminalOutput">点击「运行示例」查看输出。</pre></div>
+        <div class="notice">ℹ️ 当前版本为纯前端演示，运行按钮提供基础示例反馈，并未执行任意 Python 代码。正式版可接入隔离的 Python 沙箱。</div>
+      </section>
+
+      <section class="page" id="page-quiz">
+        <div class="section-heading"><div><span class="eyebrow">DAILY CHALLENGE</span><h2>编程挑战关卡</h2><p class="muted">回答问题，获得经验值奖励。</p></div><span class="tag tag-orange">第一关 · 基础语法</span></div>
+        <div class="quiz-card card">
+          <div class="quiz-illustration">🎯</div>
+          <span class="eyebrow">MISSION 01</span>
+          <h3>以下哪段代码可以正确输出 Hello World？</h3>
+          <div class="answer-list" id="answerList">
+            <button class="answer-option" data-answer="A">A. <code>echo("Hello World")</code></button>
+            <button class="answer-option" data-answer="B">B. <code>print("Hello World")</code></button>
+            <button class="answer-option" data-answer="C">C. <code>output("Hello World")</code></button>
+            <button class="answer-option" data-answer="D">D. <code>console.log("Hello World")</code></button>
+          </div>
+          <button class="primary-btn" id="submitAnswer" disabled>提交答案</button>
+          <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-plan">
+        <div class="section-heading"><div><span class="eyebrow">YOUR ROUTINE</span><h2>我的专属学习计划</h2><p class="muted">设定适合自己的节奏，稳步提升。</p></div></div>
+        <div class="card plan-card">
+          <h3>⏰ 设置每日学习目标</h3>
+          <div class="plan-options">
+            <label><input type="radio" name="dailyGoal" value="15" /> 轻松模式 <span>15 分钟 / 天</span></label>
+            <label><input type="radio" name="dailyGoal" value="30" checked /> 标准模式 <span>30 分钟 / 天</span></label>
+            <label><input type="radio" name="dailyGoal" value="60" /> 进阶模式 <span>60 分钟 / 天</span></label>
+          </div>
+          <button class="primary-btn" id="savePlan">生成学习安排</button>
+          <div class="plan-result" id="planResult">选择每日目标后，点击按钮生成建议。</div>
+        </div>
+        <div class="card weekly-card"><h3>🗓️ 本周学习建议</h3><ul><li>学习变量和数据类型</li><li>掌握条件判断</li><li>练习 for 和 while 循环</li><li>学习函数定义</li><li>完成一个小型计算器项目</li></ul></div>
+      </section>
+
+      <section class="page" id="page-ai">
+        <div class="section-heading"><div><span class="eyebrow">YOUR AI MENTOR</span><h2>AI 编程小导师</h2><p class="muted">遇到不懂的知识点？随时向小 P 提问。</p></div></div>
+        <div class="chat-card card">
+          <div class="bot-intro"><div class="bot-avatar">🐼</div><div><b>小 P · Python 学习助手</b><p>你好！今天想学习什么？</p></div><span class="online-dot"></span></div>
+          <div class="suggestions"><button>什么是 Python 变量？</button><button>if 和 else 有什么区别？</button><button>帮我解释 for 循环</button></div>
+          <div class="chat-messages" id="chatMessages"><div class="message bot-message">你好呀！我是小 P。你可以问我 Python 基础知识，我会尽量用简单的例子解释给你听。🐼</div></div>
+          <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="输入你的 Python 问题..." autocomplete="off" /><button type="submit" aria-label="发送">➤</button></form>
+        </div>
+        <div class="notice">ℹ️ 当前 AI 助手为本地知识库演示。正式使用需要在后端安全接入大语言模型 API，不应将 API 密钥写在前端。</div>
+      </section>
+    </main>
+    <footer>🐍 Python 星球 · CODE ADVENTURE <span>学习 · 练习 · 成长</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
